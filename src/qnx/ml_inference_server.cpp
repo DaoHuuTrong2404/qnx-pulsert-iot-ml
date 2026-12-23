@@ -71,7 +71,7 @@ int main() {
   struct _msg_info info{};
 
   while (true) {
-    const int rcvid = MsgReceive(chid, &req, sizeof(req), &info);
+    const int rcvd = MsgReceive(chid, &req, sizeof(req), &info);
     if (rcvd == -1) {
       if (errno == EINTR)
         continue;
