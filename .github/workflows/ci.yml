@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Show host toolchain versions
+        run: |
+          g++ --version | head -n 1
+          cmake --version | head -n 1
+          make --version | head -n 1
+          python3 --version
+          node --version
+
+      - name: Build and run POSIX host simulation (Make)
+        run: |
+          make host
+          ./ml_inference_server_sim
+          ./sensor_ingest_sim
+
+      - name: Verify CMake POSIX host build
+        run: |
+          cmake -S . -B build -DQNX_POSIX_HOST_SIM=ON
+          cmake --build build
+
+      - name: Verify Q15 TinyML & SCHED_FIFO RTA model (Python)
+        run: python3 verify_qnx_scheduler.py
+
+      - name: Verify browser workstation parity (Node.js)
+        run: node --test tests/verify_qnx_js_parity.mjs

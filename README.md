@@ -1,6 +1,26 @@
 # QNX-PulseRT — QNX Global Hackathon 2026
 
-A host workstation for testing fixed-point TinyML behavior and analyzing scheduling for a QNX 8.0-targeted telemetry pipeline. The browser demo and timing outputs are host simulations. The repository includes a separate native Neutrino IPC path, not runtime-verified on QNX here.
+[![CI](https://github.com/DaoHuuTrong2404/qnx-pulsert-iot-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/DaoHuuTrong2404/qnx-pulsert-iot-ml/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](CMakeLists.txt)
+[![Release](https://img.shields.io/github/v/release/DaoHuuTrong2404/qnx-pulsert-iot-ml)](https://github.com/DaoHuuTrong2404/qnx-pulsert-iot-ml/releases/tag/v1.0.0)
+[![Live RTA Workstation](https://img.shields.io/badge/Live-RTA%20Workstation-00b894)](https://daohuutrong2404.github.io/qnx-pulsert-iot-ml/)
+
+A host workstation for testing fixed-point TinyML behavior and analyzing scheduling for a QNX 8.0-targeted telemetry pipeline. The browser demo and timing outputs are **host simulations**. The repository includes a separate native Neutrino IPC path, **not runtime-verified on QNX hardware here**.
+
+## Quick Start (Linux / POSIX Host)
+
+```bash
+git clone https://github.com/DaoHuuTrong2404/qnx-pulsert-iot-ml.git
+cd qnx-pulsert-iot-ml
+make host
+./ml_inference_server_sim
+./sensor_ingest_sim
+python3 verify_qnx_scheduler.py
+node --test tests/verify_qnx_js_parity.mjs
+```
+
+[Live RTA Workstation](https://daohuutrong2404.github.io/qnx-pulsert-iot-ml/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Devpost](https://devpost.com/software/qnx-pulsert)
 
 ## Architecture Overview
 

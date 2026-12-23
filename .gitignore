@@ -1,0 +1,12 @@
+# Compiled binaries
+ml_inference_server
+sensor_ingest
+ml_inference_server_sim
+sensor_ingest_sim
+build/
+
+# Python / Node / OS artifacts
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
